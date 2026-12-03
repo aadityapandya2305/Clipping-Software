@@ -1,6 +1,6 @@
-<h1 align="center">🎬 Hindi Video Clipper</h1>
+<h1 align="center">🎬 Video Clipper</h1>
 
-<p align="center"><em>A Java pipeline that turns long Hindi videos into short, self-contained MP4 clips.</em></p>
+<p align="center"><em>A Java pipeline that turns long-form videos into short, self-contained MP4 clips.</em></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-17%2B-007396?logo=openjdk&logoColor=white" alt="Java 17+" />
@@ -14,7 +14,7 @@
 
 ## 📝 Description
 
-Hindi Video Clipper takes a long Hindi video and produces short MP4 clips that make sense on their own. It transcribes the audio with Whisper on Groq, lets Claude (on the free claude.ai chat) choose the segments that form complete thoughts, and cuts them with FFmpeg. No paid API is required.
+Video Clipper takes a long-form video and produces short MP4 clips that make sense on their own. It transcribes the audio with Whisper on Groq, lets Claude (on the free claude.ai chat) choose the segments that form complete thoughts, and cuts them with FFmpeg. No paid API is required.
 
 ---
 
@@ -38,7 +38,7 @@ Hindi Video Clipper takes a long Hindi video and produces short MP4 clips that m
 
 ## ✨ Features
 
-- Hindi transcription using Whisper large-v3 on Groq
+- Transcription using Whisper large-v3 on Groq
 - Audio is split into 20-minute pieces and the timestamps are merged back together, so long videos don't hit upload limits
 - Automatic retry on temporary API errors (502, 503, 429), with per-piece caching so a failed run resumes where it stopped
 - Clip selection by Claude using rules for self-contained clips (complete thoughts, no reliance on earlier context or visuals)
@@ -54,7 +54,7 @@ Hindi Video Clipper takes a long Hindi video and produces short MP4 clips that m
 video.mp4
    │  FFmpeg: extract and split audio
    ▼
-audio parts ──► Groq Whisper (Hindi) ──► transcript.json
+audio parts ──► Groq Whisper ──► transcript.json
                                               │
                                for_claude_partN.txt   (generated prompt + numbered transcript)
                                               │
@@ -193,7 +193,7 @@ Video quality is set in `cutClips` (`-crf 20`, `-preset veryfast`). A lower CRF 
 
 ## 🚧 Limitations
 
-- Clip choice depends on transcript quality. Spot-check `transcript.json` for Hindi accuracy before trusting the selection.
+- Clip choice depends on transcript quality. Spot-check `transcript.json` for accuracy before trusting the selection.
 - Claude only sees text, so a clip that depends on something shown on screen may not make sense alone.
 - Clips that span two transcript parts can be missed, because each part is judged separately.
 - Audio piece boundaries can slightly distort a sentence at the join.
@@ -203,7 +203,6 @@ Video quality is set in `cutClips` (`-crf 20`, `-preset veryfast`). A lower CRF 
 
 ## 🔮 Future Enhancements
 
-- Burned-in Hindi subtitles using a Devanagari font
 - Vertical 9:16 export for Shorts and Reels
 - Optional fully automatic mode using an LLM API instead of the copy-paste step
 - Parallel clip cutting for faster output
