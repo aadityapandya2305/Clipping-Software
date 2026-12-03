@@ -1,6 +1,6 @@
-# Hindi Video Clipper
+Video Clipper
 
-A Java tool that turns a long Hindi video into short, self-contained MP4 clips, using free tools only.
+A Java tool that turns a long-form video into short, self-contained MP4 clips, using free tools only.
 
 It transcribes the video with Whisper (via Groq), lets Claude (on the free claude.ai chat) pick the segments that make sense on their own, then cuts them with FFmpeg.
 
@@ -10,7 +10,7 @@ It transcribes the video with Whisper (via Groq), lets Claude (on the free claud
 video.mp4
    │  FFmpeg: extract and split audio
    ▼
-audio parts ──► Groq Whisper (Hindi) ──► transcript.json
+audio parts ──► Groq Whisper ──► transcript.json
                                               │
                                for_claude_partN.txt   (generated prompt + numbered transcript)
                                               │
@@ -25,7 +25,7 @@ The program runs in two phases. **Phase 1** transcribes and writes prompt files.
 
 ## Features
 
-- Hindi transcription using Whisper large-v3 on Groq
+- Transcription using Whisper large-v3 on Groq
 - Audio is split into 20-minute pieces, with timestamps merged back together, so long videos don't hit upload limits
 - Automatic retry on temporary API errors (502, 503, 429), with per-piece caching so a failed run resumes where it stopped
 - Clip selection by Claude with rules for self-contained clips (complete thoughts, no reliance on earlier context or visuals)
@@ -146,7 +146,7 @@ Then repeat the three steps above.
 
 ## Limitations
 
-- Clip choice depends on transcript quality. Spot-check `transcript.json` for Hindi accuracy before trusting the selection.
+- Clip choice depends on transcript quality. Spot-check `transcript.json` for accuracy before trusting the selection.
 - Claude only sees text, so a clip that depends on something shown on screen may not make sense alone.
 - Clips that span two transcript parts can be missed, because each part is judged separately.
 - Audio piece boundaries can slightly distort a sentence at the join.
