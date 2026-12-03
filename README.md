@@ -12,12 +12,6 @@
 
 ---
 
-## 📝 Description
-
-Video Clipper takes a long-form video and produces short MP4 clips that make sense on their own. It transcribes the audio with Whisper on Groq, lets Claude (on the free claude.ai chat) choose the segments that form complete thoughts, and cuts them with FFmpeg. No paid API is required.
-
----
-
 ## 📖 Table of Contents
 
 - [Description](#-description)
